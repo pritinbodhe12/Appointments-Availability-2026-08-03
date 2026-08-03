@@ -1,0 +1,20 @@
+{
+  "name": "healthcare-playwright",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "bdd:gen": "bddgen -c playwright-bdd.config.ts",
+    "test:bdd": "npm run bdd:gen"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.2.0",
+    "@playwright/test": "^1.62.0",
+    "@types/node": "^26.1.2",
+    "allure-playwright": "^3.10.2",
+    "playwright-bdd": "^9.2.0"
+  }
+}
