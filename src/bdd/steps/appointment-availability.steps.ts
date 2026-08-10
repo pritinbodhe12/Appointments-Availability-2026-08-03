@@ -74,3 +74,103 @@ Then('next available option handling should keep a valid appointment date state'
   const appointmentsPage = new AppointmentsPage(page);
   await appointmentsPage.verifyNextAvailableHandled(jsErrors);
 });
+
+Then('morning filter should display only morning appointment slots', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifyMorningFilter(jsErrors);
+});
+
+Then('afternoon filter should display only afternoon appointment slots', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifyAfternoonFilter(jsErrors);
+});
+
+Then('evening filter should display only evening appointment slots', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifyEveningFilter(jsErrors);
+});
+
+Then('no slots available message should be displayed when no appointments exist', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifyNoSlotsAvailable(jsErrors);
+});
+
+Then('provider availability should display slots based on selected provider schedule', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifyProviderAvailability(jsErrors);
+});
+
+Then('location filter should refresh appointment slots for selected location', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifyLocationFilter(jsErrors);
+});
+
+Then('service filter should refresh appointment slots for selected service', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifyServiceFilter(jsErrors);
+});
+
+Then('appointment duration should match configured schedule duration', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifyAppointmentDuration(jsErrors);
+});
+
+Then('unavailable slots should not be selectable', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifyUnavailableSlotSelection(jsErrors);
+});
+
+Then('booked slots should not be available for selection', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifyBookedSlot(jsErrors);
+});
+
+Then('available appointment slot should be selectable', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifyAvailableSlotSelection(jsErrors);
+});
+
+Then('booked slot should no longer appear in available slots after booking', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifySlotUpdateAfterBooking(jsErrors);
+});
+
+Then('cancelled slot should become available again after refresh', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifySlotUpdateAfterCancellation(jsErrors);
+});
+
+Then('simultaneous booking should allow only one successful booking attempt', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifySimultaneousBookingHandling(jsErrors);
+});
+
+Then('system should prevent overlapping appointment booking attempts', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifyOverlappingAppointmentsPrevented(jsErrors);
+});
+
+Then('provider leave date should not display any available appointment slots', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifyProviderLeaveNoSlots(jsErrors);
+});
+
+Then('holiday schedule date should not display any available appointment slots', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifyHolidayScheduleNoSlots(jsErrors);
+});
+
+Then('available appointment slots should be within configured clinic working hours', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifyClinicWorkingHours(jsErrors);
+});
+
+Then('disabled slots should not be clickable', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifyDisabledSlotsNotClickable(jsErrors);
+});
+
+Then('appointment slots should be displayed in chronological order', async ({ page }) => {
+  const appointmentsPage = new AppointmentsPage(page);
+  await appointmentsPage.verifySlotSortingChronological(jsErrors);
+});
